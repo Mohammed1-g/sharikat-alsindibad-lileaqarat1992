@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة السندباد للعقارات | بيع وشراء الدور والأراضي والتصميم الهندسي</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0f2447',
+                            light: '#1a3668',
+                            dark: '#09172e',
+                        },
+                        gold: {
+                            DEFAULT: '#f5b700',
+                            dark: '#d49d00',
+                            soft: '#fff9e6',
+                        },
+                        crimson: {
+                            DEFAULT: '#c81e2b',
+                            dark: '#a11621',
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#1da851',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-cairo bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-navy text-white px-5 py-3 rounded-2xl shadow-2xl border border-gold/40 text-sm font-bold transition-all">
+        <i class="fa-solid fa-circle-check text-gold text-base"></i>
+        <span id="toast-message">تم التنفيذ بنجاح</span>
+    </div>
+
+    <!-- ==================== FIXED NAVBAR ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-navy/95 backdrop-blur-md border-b border-gold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-navy shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-building-columns text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-black text-white leading-tight">شركة السندباد</span>
+                        <span class="block text-xs font-bold text-gold tracking-wide">للعقارات والتصميم الهندسي</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-200">
+                    <a href="#hero" class="hover:text-gold transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-gold transition-colors">خدماتنا</a>
+                    <a href="#properties" class="hover:text-gold transition-colors">العقارات</a>
+                    <a href="#management" class="hover:text-gold transition-colors">الإدارة والعنوان</a>
+                    <a href="#whatsapp-form" class="hover:text-gold transition-colors">إرسال بياناتك</a>
+                </nav>
+
+                <!-- Desktop CTA Buttons -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <a href="tel:07864149641" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors border border-white/15">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span dir="ltr">07864149641</span>
+                    </a>
+                    <a href="#whatsapp-form" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-extrabold shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>إرسال عبر واتساب</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" aria-label="القائمة" class="lg:hidden p-2.5 rounded-xl bg-white/10 text-gold hover:bg-white/20 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-dark border-t border-gold/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#hero" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-navy-light font-bold text-sm">الرئيسية</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-navy-light font-bold text-sm">خدماتنا</a>
+            <a href="#properties" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-navy-light font-bold text-sm">معرض العقارات</a>
+            <a href="#management" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-navy-light font-bold text-sm">الإدارة والعنوان</a>
+            <a href="#whatsapp-form" class="mobile-link block px-4 py-2.5 rounded-xl bg-whatsapp text-white text-center font-extrabold text-sm mt-2">
+                <i class="fa-brands fa-whatsapp ml-1.5"></i> إرسال بياناتك عبر واتساب
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-bl from-navy-dark via-navy to-navy-light text-white overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-crimson/15 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center space-y-6">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-gold/40 text-gold text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-location-dot text-crimson"></i>
+                    <span>بغداد - الدورة - الشرطة - شارع البريد - مقابل السمكة</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight">
+                    <span class="text-white">شركة السندباد</span>
+                    <span class="text-gold">للعقارات</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-base sm:text-xl text-slate-200 font-tajawal max-w-2xl mx-auto leading-relaxed">
+                    بيع وشراء الدور والأراضي السكنية والزراعية، مع خدمات <strong class="text-gold">التصميم وتعقيب المعاملات</strong> بإشراف كادر هندسي متخصص.
+                </p>
+
+                <!-- Quick Search Bar -->
+                <div class="bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-2xl border border-gold/30 text-slate-800 mt-8">
+                    <form id="quick-search-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                        <div class="text-right">
+                            <label for="search-type" class="block text-xs font-extrabold text-navy mb-1.5">نوع العقار</label>
+                            <select id="search-type" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-bold">
+                                <option value="all">جميع العقارات</option>
+                                <option value="houses">دور سكنية</option>
+                                <option value="residential-land">أراضي سكنية</option>
+                                <option value="agricultural-land">أراضي زراعية</option>
+                            </select>
+                        </div>
+                        <div class="text-right">
+                            <label for="search-status" class="block text-xs font-extrabold text-navy mb-1.5">حالة السند / العرض</label>
+                            <select id="search-status" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-bold">
+                                <option value="all">الكل (طابو صرف / زراعي)</option>
+                                <option value="طابو">طابو صرف / سند جاهز</option>
+                                <option value="زراعي">عقد أو سند زراعي</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-3 px-6 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>ابحث الآن</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Hero Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                    <a href="#whatsapp-form" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold text-sm sm:text-base shadow-xl shadow-whatsapp/25 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>أرسل طلبك عبر واتساب</span>
+                    </a>
+                    <a href="#properties" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-navy font-extrabold text-sm sm:text-base shadow-xl transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span>تصفح العقارات المتاحة</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-gold-soft text-navy font-extrabold text-xs border border-gold/40 mb-3">خدماتنا المتكاملة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy mb-3">حلول عقارية وهندسية شاملة</h2>
+                <p class="text-slate-600 font-tajawal">نقدم لكم باقة متكاملة من الخدمات العقارية والهندسية بأعلى معايير الدقة والموثوقية في بغداد.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-gold hover:shadow-xl transition-all flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy mb-2">بيع وشراء الدور</h3>
+                    <p class="text-sm text-slate-600 font-tajawal leading-relaxed mb-6 flex-1">
+                        توفير أحدث الدور السكنية والفلل بتصاميم عصرية ومواقع مميزة في الدورة وكافة مناطق بغداد بأسعار تنافسية.
+                    </p>
+                    <button type="button" onclick="requestServiceWhatsApp('بيع وشراء الدور السكنية')" class="w-full py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>اطلب الخدمة عبر واتساب</span>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-gold hover:shadow-xl transition-all flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson text-white flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy mb-2">الأراضي السكنية والزراعية</h3>
+                    <p class="text-sm text-slate-600 font-tajawal leading-relaxed mb-6 flex-1">
+                        فرص استثمارية وسكنية مميزة لأراضي الطابو الصرف والأراضي الزراعية والبساتين بمساحات مختلفة ومواقع حيوية.
+                    </p>
+                    <button type="button" onclick="requestServiceWhatsApp('بيع وشراء الأراضي السكنية والزراعية')" class="w-full py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>اطلب الخدمة عبر واتساب</span>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-gold hover:shadow-xl transition-all flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-gold text-navy flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy mb-2">التصميم الهندسي</h3>
+                    <p class="text-sm text-slate-600 font-tajawal leading-relaxed mb-6 flex-1">
+                        إعداد الخرائط المعمارية والإنشائية والتصاميم الحديثة بإشراف كادر هندسي متخصص يضمن استغلال كل متر بدقة.
+                    </p>
+                    <button type="button" onclick="requestServiceWhatsApp('التصميم الهندسي وإعداد الخرائط')" class="w-full py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>اطلب الخدمة عبر واتساب</span>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-gold hover:shadow-xl transition-all flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-light text-gold flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy mb-2">تعقيب المعاملات</h3>
+                    <p class="text-sm text-slate-600 font-tajawal leading-relaxed mb-6 flex-1">
+                        إنجاز وتعقيب كافة المعاملات العقارية والطابو وإجازات البناء والفرز بسرعة وموثوقية تامة دون عناء.
+                    </p>
+                    <button type="button" onclick="requestServiceWhatsApp('تعقيب المعاملات العقارية والطابو')" class="w-full py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>اطلب الخدمة عبر واتساب</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROPERTIES GALLERY SECTION ==================== -->
+    <section id="properties" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white text-crimson font-extrabold text-xs border border-crimson/20 mb-3">أحدث العروض العقارية</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-navy">معرض العقارات المتاحة</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-navy text-gold shadow-md">الكل</button>
+                    <button type="button" data-filter="houses" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-navy hover:bg-navy hover:text-gold border border-slate-200">دور سكنية</button>
+                    <button type="button" data-filter="residential-land" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-navy hover:bg-navy hover:text-gold border border-slate-200">أراضي سكنية</button>
+                    <button type="button" data-filter="agricultural-land" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-navy hover:bg-navy hover:text-gold border border-slate-200">أراضي زراعية</button>
+                </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards rendered dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MANAGEMENT & ADDRESS SECTION ==================== -->
+    <section id="management" class="py-20 bg-navy text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(245,183,0,0.12),_transparent_50%)] pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Management Info -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 text-gold text-xs font-extrabold border border-gold/30">
+                        <i class="fa-solid fa-award"></i>
+                        <span>ثقة وخبرة في السوق العقاري</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black leading-tight">
+                        بإدارة <span class="text-gold">الشيخ مصطفى الربيعي</span>
+                        <span class="block text-xl sm:text-2xl font-bold text-slate-200 mt-2">أبو هالة المعماري</span>
+                    </h2>
+                    <p class="text-slate-300 font-tajawal leading-relaxed">
+                        نسعد باستقبالكم في مقر شركتنا لتقديم الاستشارات العقارية والهندسية المجانية ومساعدتكم في إيجاد العقار الأنسب لعائلتكم أو استثماركم.
+                    </p>
+
+                    <!-- Address Box -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-gold text-base mb-1">عنوان المكتب الرئيسي</h3>
+                            <p class="text-white font-bold text-sm sm:text-base">بغداد - الدورة - الشرطة - شارع البريد - مقابل السمكة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Contact & WhatsApp Numbers -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 text-slate-800 shadow-2xl space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-200">
+                        <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black text-navy">أرقام التواصل المباشر</h3>
+                            <p class="text-xs text-slate-500 font-bold">اتصال، نسخ الرقم، أو مراسلة فورية عبر واتساب</p>
+                        </div>
+                    </div>
+
+                    <!-- Phone 1 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold transition-colors">
+                        <div>
+                            <span class="block text-[11px] font-bold text-slate-500">الرقم الرئيسي (واتساب)</span>
+                            <a href="tel:07864149641" dir="ltr" class="text-lg font-black text-navy hover:text-crimson transition-colors">07864149641</a>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="tel:07864149641" class="px-3 py-2 rounded-xl bg-navy hover:bg-navy-light text-gold text-xs font-bold transition-colors">
+                                <i class="fa-solid fa-phone ml-1"></i> اتصال
+                            </a>
+                            <a href="https://wa.me/9647864149641?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D8%AF%D8%A8%D8%A7%D8%AF%20%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-bold transition-colors">
+                                <i class="fa-brands fa-whatsapp ml-1"></i> واتساب
+                            </a>
+                            <button type="button" onclick="copyText('07864149641', 'تم نسخ الرقم 07864149641')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-gold text-navy text-xs font-bold transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Phone 2 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold transition-colors">
+                        <div>
+                            <span class="block text-[11px] font-bold text-slate-500">الخط الثاني (واتساب)</span>
+                            <a href="tel:07513243860" dir="ltr" class="text-lg font-black text-navy hover:text-crimson transition-colors">07513243860</a>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="tel:07513243860" class="px-3 py-2 rounded-xl bg-navy hover:bg-navy-light text-gold text-xs font-bold transition-colors">
+                                <i class="fa-solid fa-phone ml-1"></i> اتصال
+                            </a>
+                            <a href="https://wa.me/9647513243860?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D8%AF%D8%A8%D8%A7%D8%AF%20%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-bold transition-colors">
+                                <i class="fa-brands fa-whatsapp ml-1"></i> واتساب
+                            </a>
+                            <button type="button" onclick="copyText('07513243860', 'تم نسخ الرقم 07513243860')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-gold text-navy text-xs font-bold transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Phone 3 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold transition-colors">
+                        <div>
+                            <span class="block text-[11px] font-bold text-slate-500">الخط الثالث (اتصال مباشر)</span>
+                            <a href="tel:0774646677" dir="ltr" class="text-lg font-black text-navy hover:text-crimson transition-colors">0774646677</a>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="tel:0774646677" class="px-3 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-xs font-bold transition-colors">
+                                <i class="fa-solid fa-phone ml-1"></i> اتصال
+                            </a>
+                            <button type="button" onclick="copyText('0774646677', 'تم نسخ الرقم 0774646677')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-gold text-navy text-xs font-bold transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHATSAPP DATA SENDING FORM SECTION ==================== -->
+    <section id="whatsapp-form" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-xs border border-emerald-200 mb-3">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>خدمة الإرسال الفوري عبر واتساب</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy mb-3">إرسال بياناتك عبر واتساب</h2>
+                <p class="text-slate-600 font-tajawal">املأ البيانات أدناه وسيتم تنسيقها تلقائياً وإرسالها مباشرة إلى واتساب شركة السندباد للعقارات.</p>
+            </div>
+
+            <form id="wa-data-form" class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg space-y-6" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="fullName" class="block text-sm font-extrabold text-navy mb-2">الاسم الكامل <span class="text-crimson">*</span></label>
+                        <input type="text" id="fullName" required placeholder="مثال: علي حسين محمد" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label for="userPhone" class="block text-sm font-extrabold text-navy mb-2">رقم الهاتف <span class="text-crimson">*</span></label>
+                        <input type="tel" id="userPhone" required dir="ltr" placeholder="07XX XXX XXXX" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-semibold text-right">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="requestType" class="block text-sm font-extrabold text-navy mb-2">نوع الطلب <span class="text-crimson">*</span></label>
+                        <select id="requestType" required class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-bold">
+                            <option value="شراء عقار">شراء عقار</option>
+                            <option value="عرض عقار للبيع">عرض عقار للبيع</option>
+                            <option value="أرض سكنية">أرض سكنية</option>
+                            <option value="أرض زراعية">أرض زراعية</option>
+                            <option value="تصميم هندسي">تصميم هندسي</option>
+                            <option value="تعقيب معاملات">تعقيب معاملات</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="recipientNumber" class="block text-sm font-extrabold text-navy mb-2">رقم الواتساب المستلم <span class="text-crimson">*</span></label>
+                        <select id="recipientNumber" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-bold">
+                            <option value="9647864149641">07864149641 — الرقم الرئيسي</option>
+                            <option value="9647513243860">07513243860 — الخط الثاني</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="location" class="block text-sm font-extrabold text-navy mb-2">المنطقة أو الموقع <span class="text-crimson">*</span></label>
+                        <input type="text" id="location" required placeholder="مثال: بغداد - الدورة - الشرطة" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label for="budget" class="block text-sm font-extrabold text-navy mb-2">الميزانية التقريبية <span class="text-slate-400 font-normal">(اختياري)</span></label>
+                        <input type="text" id="budget" placeholder="مثال: 250 مليون دينار" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="extraDetails" class="block text-sm font-extrabold text-navy mb-2">تفاصيل إضافية</label>
+                    <textarea id="extraDetails" rows="4" placeholder="اذكر المساحة المطلوبة، عدد الطوابق، أو أي ملاحظات أخرى..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none text-sm font-semibold resize-none"></textarea>
+                </div>
+
+                <!-- Error Box -->
+                <div id="form-error" class="hidden rounded-xl p-4 bg-red-50 border border-red-200 text-crimson text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="form-error-text"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-black text-base sm:text-lg shadow-xl shadow-whatsapp/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>إرسال البيانات عبر واتساب</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-dark text-slate-300 border-t border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold text-navy flex items-center justify-center">
+                            <i class="fa-solid fa-building-columns text-lg"></i>
+                        </div>
+                        <span class="text-xl font-black text-white">شركة السندباد للعقارات</span>
+                    </div>
+                    <p class="text-sm font-tajawal text-slate-400 leading-relaxed">
+                        بيع وشراء الدور والأراضي السكنية والزراعية، تصميم وتعقيب المعاملات بإشراف كادر هندسي متخصص.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-extrabold mb-3">العنوان والإدارة</h4>
+                    <p class="text-sm font-tajawal text-slate-400 mb-1.5">بإدارة الشيخ مصطفى الربيعي — أبو هالة المعماري</p>
+                    <p class="text-sm font-tajawal text-gold">بغداد - الدورة - الشرطة - شارع البريد - مقابل السمكة</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-extrabold mb-3">أرقام الهواتف</h4>
+                    <div class="space-y-1.5 text-sm font-bold" dir="ltr">
+                        <a href="tel:07864149641" class="block text-right hover:text-gold transition-colors">07864149641</a>
+                        <a href="tel:07513243860" class="block text-right hover:text-gold transition-colors">07513243860</a>
+                        <a href="tel:0774646677" class="block text-right hover:text-gold transition-colors">0774646677</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Signature -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+                <p class="text-slate-400">© 2026 شركة السندباد للعقارات. جميع الحقوق محفوظة.</p>
+                <div class="flex flex-wrap items-center justify-center gap-2 bg-white/5 px-4 py-2.5 rounded-xl border border-gold/20">
+                    <span class="font-bold text-white">تصميم وتطوير: <span class="text-gold">المبرمج السيد محمد المولى 🗝️🔐</span></span>
+                    <span class="text-slate-500 hidden sm:inline">|</span>
+                    <a href="mailto:mmmm.nnn372@gmail.com" class="text-slate-200 hover:text-gold font-semibold transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-envelope text-gold"></i>
+                        <span>mmmm.nnn372@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROPERTY DETAILS MODAL ==================== -->
+    <div id="property-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-navy-dark/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gold/30">
+            <div id="modal-header-bg" class="relative h-48 bg-gradient-to-br from-navy to-navy-light p-6 flex flex-col justify-between text-white">
+                <div class="flex items-center justify-between">
+                    <span id="modal-category" class="px-3 py-1 rounded-lg bg-gold text-navy text-xs font-extrabold"></span>
+                    <button type="button" onclick="closePropertyModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-crimson text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <div>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-black"></h3>
+                    <p id="modal-location" class="text-sm text-gold font-bold mt-1"></p>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                        <span class="block text-xs text-slate-500 font-bold">المساحة</span>
+                        <span id="modal-area" class="text-sm font-black text-navy"></span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                        <span class="block text-xs text-slate-500 font-bold">السعر</span>
+                        <span id="modal-price" class="text-sm font-black text-crimson"></span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                        <span class="block text-xs text-slate-500 font-bold">الحالة</span>
+                        <span id="modal-status" class="text-sm font-black text-emerald-700"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-navy mb-2">وصف العقار والمواصفات:</h4>
+                    <p id="modal-description" class="text-sm text-slate-600 font-tajawal leading-relaxed"></p>
+                </div>
+
+                <div id="modal-features" class="flex flex-wrap gap-2"></div>
+
+                <div class="pt-4 border-t border-slate-200 space-y-3">
+                    <button id="modal-wa-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold text-sm sm:text-base shadow-lg transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>استفسار وحجز عبر واتساب</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="tel:07864149641" class="py-2.5 px-4 rounded-xl bg-navy hover:bg-navy-light text-gold font-bold text-xs sm:text-sm text-center transition-colors">
+                            <i class="fa-solid fa-phone ml-1"></i> 07864149641
+                        </a>
+                        <a href="tel:07513243860" class="py-2.5 px-4 rounded-xl bg-navy hover:bg-navy-light text-gold font-bold text-xs sm:text-sm text-center transition-colors">
+                            <i class="fa-solid fa-phone ml-1"></i> 07513243860
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== WHATSAPP PREVIEW & CONFIRMATION MODAL ==================== -->
+    <div id="wa-confirm-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-navy-dark/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-whatsapp/40 overflow-hidden">
+            <div class="bg-whatsapp text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    <div>
+                        <h3 class="text-lg font-black">تم تجهيز بياناتك للإرسال</h3>
+                        <p class="text-xs text-white/90 font-semibold">معاينة الرسالة الجاهزة عبر واتساب</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeWaConfirmModal()" class="w-8 h-8 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 max-h-60 overflow-y-auto">
+                    <pre id="wa-confirm-preview" class="whitespace-pre-wrap font-tajawal text-xs sm:text-sm text-slate-800 leading-relaxed"></pre>
+                </div>
+
+                <p class="text-xs text-slate-500 font-semibold text-center">
+                    في حال لم يُفتح تطبيق واتساب تلقائياً، اضغط على زر "فتح واتساب الآن" أو انسخ النص أدناه.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold text-sm text-center shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>فتح واتساب الآن</span>
+                    </a>
+                    <button type="button" id="wa-copy-btn" class="py-3.5 px-4 rounded-xl bg-navy hover:bg-navy-light text-gold font-extrabold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>نسخ نص البيانات</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/9647864149641?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%85%D9%86%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D8%AF%D8%A8%D8%A7%D8%AF%20%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold px-4 py-3.5 rounded-full shadow-2xl shadow-whatsapp/40 transition-all hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm">واتساب مباشر</span>
+    </a>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Default WhatsApp Number (Main Line)
+        const DEFAULT_WA_NUMBER = '9647864149641';
+
+        // Sample Properties Data
+        const propertiesData = [
+            {
+                id: 1,
+                title: "دار سكنية حديثة طابقين — بناء درجة أولى",
+                category: "houses",
+                categoryLabel: "دور سكنية",
+                location: "بغداد - الدورة - الشرطة (قرب شارع البريد)",
+                area: "200 م²",
+                price: "340 مليون دينار",
+                status: "طابو صرف",
+                gradient: "from-navy via-navy-light to-slate-800",
+                icon: "fa-house-chimney",
+                description: "دار سكنية بتصميم معماري حديث وإشراف هندسي كامل، واجهة حجر ومرمر، تتكون من 4 غرف نوم واستقبال واسع ومطبخ حار وبارد وكراج سيارة.",
+                features: ["طابو صرف", "واجهة حديثة", "قرب الخدمات", "إشراف هندسي"]
+            },
+            {
+                id: 2,
+                title: "قطعة أرض سكنية ركنية بموقع مميز",
+                category: "residential-land",
+                categoryLabel: "أراضي سكنية",
+                location: "بغداد - الدورة - حي الميكانيك",
+                area: "250 م²",
+                price: "210 مليون دينار",
+                status: "طابو صرف",
+                gradient: "from-slate-800 via-navy to-navy-dark",
+                icon: "fa-map-location-dot",
+                description: "قطعة أرض سكنية ركنية (واجهتان) على شوارع مبلطة وكاملة الخدمات (ماء، كهرباء، مجاري)، مثالية لبناء دار عائلية فخمة أو استثمار.",
+                features: ["ركن واجهتان", "شوارع مبلطة", "خدمات متكاملة", "سند جاهز"]
+            },
+            {
+                id: 3,
+                title: "بستان وأرض زراعية خصبة مع سياج وبئر",
+                category: "agricultural-land",
+                categoryLabel: "أراضي زراعية",
+                location: "بغداد - الدورة - البوعيثة",
+                area: "2500 م² (دونم)",
+                price: "165 مليون دينار",
+                status: "عقد زراعي رسمي",
+                gradient: "from-emerald-950 via-teal-900 to-navy",
+                icon: "fa-seedling",
+                description: "أرض زراعية وبستان مثمر بأشجار النخيل والحمضيات، مناسبة جداً لإنشاء مزرعة عائلية أو سكن ريفي هادئ وقريبة من الشارع العام.",
+                features: ["أشجار مثمرة", "قرب الشارع العام", "ماء وكهرباء", "أجواء هادئة"]
+            },
+            {
+                id: 4,
+                title: "دار سكنية طابق ونصف جاهزة للسكن الفوري",
+                category: "houses",
+                categoryLabel: "دور سكنية",
+                location: "بغداد - الدورة - حي آسيا",
+                area: "150 م²",
+                price: "235 مليون دينار",
+                status: "طابو صرف",
+                gradient: "from-navy-dark via-navy to-indigo-950",
+                icon: "fa-house",
+                description: "دار سكنية نظيفة ومجددة بالكامل في زقاق هادئ قريب من المدارس والأسواق، تحتوي على 3 غرف نوم وصالة واسعة وصحيات حديثة.",
+                features: ["جاهزة للسكن", "قرب المدارس", "زقاق هادئ", "سعر مناسب"]
+            },
+            {
+                id: 5,
+                title: "قطعة أرض سكنية مفروزة بموقع حيوي",
+                category: "residential-land",
+                categoryLabel: "أراضي سكنية",
+                location: "بغداد - الدورة - أبو دشير",
+                area: "200 م²",
+                price: "145 مليون دينار",
+                status: "طابو صرف",
+                gradient: "from-navy via-slate-800 to-navy-dark",
+                icon: "fa-layer-group",
+                description: "قطعة أرض سكنية بواجهة 10 متر ونزال 20 متر، تقع في منطقة سكنية عامرة وقريبة من خطوط النقل والأسواق التجارية.",
+                features: ["واجهة 10 متر", "منطقة عامرة", "تسهيل المعاملة", "فرصة مميزة"]
+            },
+            {
+                id: 6,
+                title: "أرض زراعية استثمارية قابلة للتقطيع",
+                category: "agricultural-land",
+                categoryLabel: "أراضي زراعية",
+                location: "بغداد - الدورة - هور رجب",
+                area: "5000 م² (دونمين)",
+                price: "280 مليون دينار",
+                status: "سند زراعي موثق",
+                gradient: "from-teal-950 via-emerald-900 to-navy-dark",
+                icon: "fa-tractor",
+                description: "أرض زراعية مستوية وممتازة للاستثمار الزراعي أو السكني، تتوفر فيها الكهرباء والماء وطريق معبد يصل مباشرة إلى الأرض.",
+                features: ["طريق معبد", "ماء وكهرباء", "استثمار مربح", "إشراف قانوني"]
+            }
+        ];
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Clipboard Copy Helper (iFrame-safe using execCommand)
+        function copyText(text, successMsg = 'تم النسخ بنجاح!') {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast(successMsg);
+            } catch (err) {
+                showToast('تعذر النسخ تلقائياً، يرجى النسخ يدوياً.');
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Open WhatsApp & Show Confirmation Modal
+        function launchWhatsApp(number, message) {
+            const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+            
+            // Populate Confirmation Modal
+            document.getElementById('wa-confirm-preview').textContent = message;
+            document.getElementById('wa-direct-link').href = url;
+            document.getElementById('wa-copy-btn').onclick = () => copyText(message, 'تم نسخ نص البيانات بنجاح!');
+
+            const modal = document.getElementById('wa-confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            // Attempt opening WhatsApp in new tab
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function closeWaConfirmModal() {
+            const modal = document.getElementById('wa-confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Request Specific Service via WhatsApp
+        function requestServiceWhatsApp(serviceName) {
+            const message = [
+                '🏢 *طلب خدمة - شركة السندباد للعقارات*',
+                '━━━━━━━━━━━━━━━━━━',
+                `🛠️ *الخدمة المطلوبة:* ${serviceName}`,
+                '━━━━━━━━━━━━━━━━━━',
+                'السلام عليكم، أرغب بالاستفسار وطلب هذه الخدمة من شركتكم الموقرة.'
+            ].join('\n');
+            launchWhatsApp(DEFAULT_WA_NUMBER, message);
+        }
+
+        // Request Specific Property via WhatsApp
+        function requestPropertyWhatsApp(id) {
+            const prop = propertiesData.find(p => p.id === id);
+            if (!prop) return;
+
+            const message = [
+                '🏠 *استفسار وحجز عقار - شركة السندباد للعقارات*',
+                '━━━━━━━━━━━━━━━━━━',
+                `📌 *العقار:* ${prop.title}`,
+                `📂 *الفئة:* ${prop.categoryLabel}`,
+                `📍 *الموقع:* ${prop.location}`,
+                `📐 *المساحة:* ${prop.area}`,
+                `💰 *السعر:* ${prop.price}`,
+                `📄 *الحالة:* ${prop.status}`,
+                '━━━━━━━━━━━━━━━━━━',
+                'يرجى تزويدي بمزيد من التفاصيل وتحديد موعد للمعاينة.'
+            ].join('\n');
+            launchWhatsApp(DEFAULT_WA_NUMBER, message);
+        }
+
+        // Render Properties Grid
+        function renderProperties(filterCategory = 'all', statusKeyword = 'all') {
+            const grid = document.getElementById('properties-grid');
+            grid.innerHTML = '';
+
+            const filtered = propertiesData.filter(item => {
+                const matchCat = filterCategory === 'all' || item.category === filterCategory;
+                const matchStatus = statusKeyword === 'all' || item.status.includes(statusKeyword);
+                return matchCat && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <i class="fa-solid fa-house-circle-xmark text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-navy font-extrabold text-lg">لا توجد عقارات مطابقة لهذا البحث حالياً</p>
+                        <button type="button" onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-navy text-gold font-bold text-sm">عرض جميع العقارات</button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(prop => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative h-44 bg-gradient-to-br ${prop.gradient} p-5 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-gold text-navy text-xs font-extrabold">${prop.categoryLabel}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm text-white text-[11px] font-bold">${prop.status}</span>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <i class="fa-solid ${prop.icon} text-4xl text-white/25 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-black bg-crimson px-3 py-1 rounded-lg shadow">${prop.price}</span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-extrabold text-navy mb-2 group-hover:text-crimson transition-colors">${prop.title}</h3>
+                        <div class="space-y-1.5 text-xs sm:text-sm text-slate-600 font-tajawal mb-5">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-crimson w-4 text-center"></i>
+                                <span>${prop.location}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-ruler-combined text-gold-dark w-4 text-center"></i>
+                                <span class="font-bold text-navy">المساحة: ${prop.area}</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="openPropertyModal(${prop.id})" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-navy text-navy hover:text-gold font-extrabold text-xs transition-colors">
+                                <i class="fa-solid fa-circle-info ml-1"></i> التفاصيل
+                            </button>
+                            <button type="button" onclick="requestPropertyWhatsApp(${prop.id})" class="py-2.5 px-3 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold text-xs transition-colors">
+                                <i class="fa-brands fa-whatsapp ml-1"></i> واتساب
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Buttons Logic
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-navy', 'text-gold', 'shadow-md');
+                    b.classList.add('bg-white', 'text-navy', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-navy', 'border', 'border-slate-200');
+                btn.classList.add('bg-navy', 'text-gold', 'shadow-md');
+                renderProperties(btn.dataset.filter, 'all');
+            });
+        });
+
+        function resetFilters() {
+            document.getElementById('search-type').value = 'all';
+            document.getElementById('search-status').value = 'all';
+            filterButtons[0].click();
+        }
+
+        // Hero Quick Search Form
+        document.getElementById('quick-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = document.getElementById('search-type').value;
+            const status = document.getElementById('search-status').value;
+            renderProperties(type, status);
+            document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Property Details Modal
+        function openPropertyModal(id) {
+            const prop = propertiesData.find(p => p.id === id);
+            if (!prop) return;
+
+            document.getElementById('modal-category').textContent = prop.categoryLabel;
+            document.getElementById('modal-title').textContent = prop.title;
+            document.getElementById('modal-location').textContent = prop.location;
+            document.getElementById('modal-area').textContent = prop.area;
+            document.getElementById('modal-price').textContent = prop.price;
+            document.getElementById('modal-status').textContent = prop.status;
+            document.getElementById('modal-description').textContent = prop.description;
+
+            document.getElementById('modal-features').innerHTML = prop.features.map(f =>
+                `<span class="px-3 py-1 rounded-lg bg-gold-soft text-navy text-xs font-bold border border-gold/40">✓ ${f}</span>`
+            ).join('');
+
+            document.getElementById('modal-wa-btn').onclick = () => {
+                closePropertyModal();
+                requestPropertyWhatsApp(prop.id);
+            };
+
+            const modal = document.getElementById('property-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropertyModal() {
+            const modal = document.getElementById('property-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close Modals on Backdrop Click
+        document.getElementById('property-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'property-modal') closePropertyModal();
+        });
+        document.getElementById('wa-confirm-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'wa-confirm-modal') closeWaConfirmModal();
+        });
+
+        // WhatsApp Data Form Submission
+        document.getElementById('wa-data-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const userPhone = document.getElementById('userPhone').value.trim();
+            const requestType = document.getElementById('requestType').value;
+            const recipientNumber = document.getElementById('recipientNumber').value;
+            const location = document.getElementById('location').value.trim();
+            const budget = document.getElementById('budget').value.trim() || 'غير محدد';
+            const extraDetails = document.getElementById('extraDetails').value.trim() || 'لا توجد تفاصيل إضافية';
+
+            const errorBox = document.getElementById('form-error');
+            const errorText = document.getElementById('form-error-text');
+
+            if (fullName.length < 3) {
+                errorText.textContent = 'يرجى إدخال الاسم الكامل بشكل صحيح.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            if (userPhone.length < 10) {
+                errorText.textContent = 'يرجى إدخال رقم هاتف صحيح للتواصل معك.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            if (location.length < 2) {
+                errorText.textContent = 'يرجى تحديد المنطقة أو الموقع المطلوب.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            const formattedMessage = [
+                '🏢 *طلب جديد - شركة السندباد للعقارات*',
+                '━━━━━━━━━━━━━━━━━━',
+                `👤 *الاسم الكامل:* ${fullName}`,
+                `📞 *رقم الهاتف:* ${userPhone}`,
+                `📋 *نوع الطلب:* ${requestType}`,
+                `📍 *المنطقة / الموقع:* ${location}`,
+                `💰 *الميزانية التقريبية:* ${budget}`,
+                `📝 *تفاصيل إضافية:* ${extraDetails}`,
+                '━━━━━━━━━━━━━━━━━━',
+                'تم الإرسال عبر الموقع الرسمي لشركة السندباد للعقارات.'
+            ].join('\n');
+
+            launchWhatsApp(recipientNumber, formattedMessage);
+        });
+
+        // Initialize Page
+        window.onload = function () {
+            renderProperties('all', 'all');
+        };
+    </script>
+</body>
+</html>
